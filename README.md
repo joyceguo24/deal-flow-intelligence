@@ -4,7 +4,7 @@
 
 **An AI analyst for venture firms: triage pitch decks against your thesis, write cited research memos, and chat with every deal.**
 
-[![CI](https://github.com/joyceguo24/vc-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/joyceguo24/vc-intelligence/actions/workflows/ci.yml)
+[![CI](https://github.com/joyceguo24/deal-flow-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/joyceguo24/deal-flow-intelligence/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -93,8 +93,8 @@ You need **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** (
 ### 1. Try it free, with no API key
 
 ```bash
-git clone https://github.com/joyceguo24/vc-intelligence.git
-cd vc-intelligence
+git clone https://github.com/joyceguo24/deal-flow-intelligence.git
+cd deal-flow-intelligence
 cp .env.example .env
 ```
 
