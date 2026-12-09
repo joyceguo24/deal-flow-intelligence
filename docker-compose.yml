@@ -1,0 +1,74 @@
+# Full stack: Postgres, API, worker, and nginx serving the web app.
+#   cp .env.example .env   (fill it in)
+#   docker compose up --build        then open http://localhost:${WEB_PORT:-8088}
+name: vci
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: vci
+      POSTGRES_USER: vci
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vci"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: ./backend
+    # Migrations run before the API starts; `seed` creates the first firm and admin from
+    # SEED_ADMIN_EMAIL / SEED_ADMIN_PASSWORD once. The API port is not published: nginx is
+    # the only client, at its fixed address on the `front` network.
+    command: >
+      sh -c "alembic upgrade head && python -m app.admin_cli seed &&
+      uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers
+      --forwarded-allow-ips '${FRONT_WEB_ADDRESS:-172.31.252.2}'"
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://vci:${DB_PASSWORD}@db:5432/vci
+      BLOB_DIR: /data/blobs
+    depends_on:
+      db: {condition: service_healthy}
+    volumes:
+      - blobs:/data/blobs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/healthz')"]
+      interval: 10s
+      retries: 12
+    networks:
+      default: {}
+      front:
+        ipv4_address: ${FRONT_API_ADDRESS:-172.31.252.3}
+
+  worker:
+    build: ./backend
+    command: python -m app.worker
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://vci:${DB_PASSWORD}@db:5432/vci
+      BLOB_DIR: /data/blobs
+    depends_on:
+      db: {condition: service_healthy}
+      api: {condition: service_healthy}
+    volumes:
+      - blobs:/data/blobs
+      - ./fixtures:/srv/fixtures:ro   # golden cases for queued evals
+
+  web:
+    build: ./frontend   # nginx: the built SPA, /api proxied to api:8000 (SSE unbuffered)
+    ports: ["127.0.0.1:${WEB_PORT:-8088}:80"]
+    depends_on: [api]
+    networks:
+      front:
+        ipv4_address: ${FRONT_WEB_ADDRESS:-172.31.252.2}
+
+networks:
+  front:
+    ipam:
+      config:
+        - subnet: ${FRONT_SUBNET:-172.31.252.0/29}
+
+volumes:
+  dbdata: {}
+  blobs: {}

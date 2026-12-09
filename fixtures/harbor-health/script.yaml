@@ -1,0 +1,57 @@
+responses:
+  - prompt: triage
+    data:
+      company:
+        name: Harbor Health
+        website: harbor-health.example
+        one_liner: Remote check-ins after hospital discharge.
+        stage: seed
+        sector: digital health
+        geography: United States
+        round_size_usd: 3000000
+      key_facts:
+        - text: The company reports working with 6 hospital systems.
+          claim_type: traction
+          normalized_value: 6 hospital systems
+          citations: [{source: D1, quote: "We work with 6 hospital systems.", stance: supports}]
+          nothing_found: false
+      fit_label: prioritize
+      fit_reasons:
+        - criterion: Stage
+          assessment: meets
+          explanation: Raising a seed round.
+          citations: [{source: D1, quote: "a $3M seed", stance: supports}]
+      red_flags: []
+  - prompt: research
+    steps:
+      - [{name: finish, input: {summary: "A news report describes an earlier seed round.", conflicts: ["prior funding"], unknowns: ["retention"]}}]
+  - prompt: synthesize
+    data:
+      sections:
+        - key: traction
+          summary: Six hospital systems and a pilot result, both from the deck.
+          claims:
+            - text: The company reports working with 6 hospital systems.
+              claim_type: traction
+              normalized_value: 6 hospital systems
+              citations: [{source: D1, quote: "We work with 6 hospital systems.", stance: supports}]
+              nothing_found: false
+            - text: The company works with 50 hospital systems.
+              claim_type: traction
+              normalized_value: null
+              citations: [{source: D1, quote: "We work with 50 hospital systems.", stance: supports}]
+              nothing_found: false
+        - key: overview
+          summary: The deck calls this the first institutional round; a news report says a $1.5M seed was raised in 2024.
+          claims:
+            - text: The deck describes a $3M seed as the first institutional round; a news report says the company raised a $1.5M seed in 2024.
+              claim_type: financial
+              normalized_value: null
+              citations:
+                - {source: D1, quote: "This is our first institutional round: a $3M seed.", stance: supports}
+                - {source: S1, quote: "raised a $1.5M seed round in 2024", stance: contradicts}
+              nothing_found: false
+      founder_questions:
+        - {question: "Was there a $1.5M round in 2024, and how does it relate to this one?", about: funding history}
+      fit_label: prioritize
+      fit_rationale: Seed-stage, inside the thesis sectors.

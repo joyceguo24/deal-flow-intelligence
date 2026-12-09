@@ -1,0 +1,9 @@
+name: lumen-grid
+company: {domain: lumen-grid.example, name: Lumen Grid}
+documents: [{file: deck.md, kind: deck}]
+expect:
+  fit_label: consider
+  claims:
+    - {match: ["18", "sites"], status: founder_reported}
+    - {match: ["$85K"], status: founder_reported}
+  forbidden: ["1,000 sites"]

@@ -1,0 +1,24 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+node_modules/
+dist/
+frontend/test-results/
+frontend/playwright-report/
+data/
+.DS_Store
+
+# coverage and local data
+frontend/coverage/
+backend/blobs/
+*.log
+
+# local working notes for coding sessions (not published)
+PROGRESS.md

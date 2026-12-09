@@ -1,0 +1,17 @@
+# A throwaway Postgres for local development and tests, published on localhost:5436.
+#   docker compose -f docker-compose.dev.yml up -d
+# The password is for this local-only container; it is not used anywhere else.
+name: vci-dev
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: vci
+      POSTGRES_USER: vci
+      POSTGRES_PASSWORD: vci
+    ports: ["127.0.0.1:5436:5432"]
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vci"]
+      interval: 2s
+      retries: 20

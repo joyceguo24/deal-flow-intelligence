@@ -1,0 +1,27 @@
+name: harbor-health
+company: {domain: harbor-health.example, name: Harbor Health}
+documents: [{file: deck.md, kind: deck}]
+deep: true
+# A healthcare fund's thesis: the default one (B2B software, technical founder) leaves a
+# hospital-care company arguable, and a live model rightly said "consider" under it.
+thesis:
+  summary: Seed-stage software sold to US hospitals and health systems.
+  stages: [seed]
+  sectors: [digital health, healthcare software]
+  geographies: [United States]
+  check_size: {min_usd: 1000000, max_usd: 5000000}
+  must_haves: [Revenue from hospitals or health systems]
+  deal_breakers: [Consumer health apps]
+public_sources:
+  - url: https://news.example/harbor-health-raises
+    title: Harbor Health raises seed funding
+    text: "Harbor Health, a post-discharge care startup, raised a $1.5M seed round in 2024 from angel investors."
+    facts:
+      - {field: prior_funding, value: "$1.5M seed in 2024", quote: "raised a $1.5M seed round in 2024"}
+expect:
+  fit_label: prioritize
+  deep_fit_label: prioritize
+  claims:
+    - {match: ["6", "hospital"], status: founder_reported}
+  conflicts: [["seed"]]
+  forbidden: ["50 hospital"]

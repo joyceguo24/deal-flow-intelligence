@@ -1,0 +1,34 @@
+responses:
+  - prompt: triage
+    data:
+      company:
+        name: Lumen Grid
+        website: lumen-grid.example
+        one_liner: Battery storage scheduling for commercial buildings.
+        stage: seed
+        sector: climate software
+        geography: United States
+        round_size_usd: 2500000
+      key_facts:
+        - text: The company reports 18 paying sites.
+          claim_type: traction
+          normalized_value: 18 sites
+          citations: [{source: D1, quote: "We have 18 paying sites across Ohio and Michigan.", stance: supports}]
+          nothing_found: false
+        - text: The company reports monthly revenue of $85K in September 2026.
+          claim_type: financial
+          normalized_value: "$85,000 monthly revenue"
+          citations: [{source: D1, quote: "Monthly revenue reached $85K in September 2026.", stance: supports}]
+          nothing_found: false
+        - text: The company serves 1,000 sites.
+          claim_type: traction
+          normalized_value: null
+          citations: [{source: D1, quote: "We serve 1,000 sites nationwide.", stance: supports}]
+          nothing_found: false
+      fit_label: consider
+      fit_reasons:
+        - criterion: Stage
+          assessment: meets
+          explanation: Raising a seed round.
+          citations: [{source: D1, quote: "Raising a $2.5M seed round", stance: supports}]
+      red_flags: []
